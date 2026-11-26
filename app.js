@@ -243,7 +243,7 @@ async function selfTest() {
     out.ok = true;
   } catch (e) { out.error = e.message + '\n' + e.stack; }
   out.timings = timings;
-  await fetch('/report', { method: 'POST', body: JSON.stringify(out) });
+  await fetch(params.get('report') || '/report', { method: 'POST', body: JSON.stringify(out) });
   status('self-test done');
 }
 
