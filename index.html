@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Manuals">
+<meta name="theme-color" content="#5b3fd1">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<title>Manual Assistant</title>
+<style>
+ :root{--bg:#f6f5fb;--card:#fff;--ink:#222;--muted:#666;--accent:#5b3fd1}
+ @media (prefers-color-scheme:dark){:root{--bg:#16151c;--card:#22212b;--ink:#eee;--muted:#aaa;--accent:#9c86ff}}
+ *{box-sizing:border-box} html,body{overflow-x:hidden} button,input{font:inherit}
+ body{margin:0;overflow-wrap:anywhere;background:var(--bg);color:var(--ink);font:16px -apple-system,Segoe UI,Arial,sans-serif;line-height:1.4}
+ main{max-width:760px;margin:0 auto;padding:16px;padding-top:max(16px,env(safe-area-inset-top))}
+ h1{font-size:22px;margin:4px 0;color:var(--accent)} .small{font-size:13px;color:var(--muted)}
+ .row{display:flex;gap:8px;margin:12px 0} input[type=search]{flex:1;font-size:17px;padding:10px 12px;border:1px solid #bbb;border-radius:10px;min-width:0}
+ button,.btn{font-size:16px;padding:10px 14px;border:0;border-radius:10px;background:var(--accent);color:#fff;cursor:pointer}
+ .btn.light{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+ .card{background:var(--card);border-radius:12px;padding:12px 14px;margin:10px 0;box-shadow:0 1px 4px #0002}
+ .card h3{margin:2px 0 6px;font-size:17px} .card p{margin:0 0 6px} .path{font-size:12px;color:var(--accent)}
+ #status{margin:8px 0;font-weight:600} label.btn input{display:none}
+ .test{background:#fff3d6;color:#5a4300;border-radius:8px;padding:6px 10px;font-size:13px}
+</style></head>
+<body><main>
+ <h1>Manual Assistant</h1>
+ <div class="test">Test version: checks that the manuals and the search work on this device. Search is simplified for now.</div>
+ <p id="manual" class="small"></p>
+ <div id="status">Starting…</div>
+ <div id="searchbox" hidden>
+  <div class="row"><input id="q" type="search" placeholder="Ask, e.g. memory location" enterkeyhint="search"><button id="go">Search</button></div>
+ </div>
+ <div id="results"></div>
+ <div class="row">
+  <label class="btn light">Add a manual<input id="file" type="file"></label>
+  <button id="forget" class="btn light">Remove manuals</button>
+ </div>
+ <p id="timings" class="small"></p>
+</main>
+<script type="module" src="app.js"></script>
+</body></html>
